@@ -525,9 +525,9 @@
 
   <div class="container">
     <header>
-      <span class="badge">Security Operations & IAM • MSc Cybersecurity Candidate (DTU)</span>
+      <span class="badge">Security Operations, Forensics & IAM • MSc Cybersecurity Candidate (DTU)</span>
       <h1>Isabel Mendonça</h1>
-      <p class="subtitle">Cloud security architectures, Zero-Trust Infrastructure as Code, SIEM detection engineering, and security automation projects. Select any entry below to inspect system designs and architecture diagrams.</p>
+      <p class="subtitle">Cloud security architectures, Zero-Trust Infrastructure as Code, SIEM detection engineering, digital forensics, and Active Directory security labs. Select any entry below to inspect system designs and architecture diagrams.</p>
       <div class="header-actions">
         <a href="https://github.com/imendoncauni2" target="_blank" class="action-btn primary">
           GitHub (@imendoncauni2) ↗
@@ -549,9 +549,9 @@
     </div>
 
     <div class="filters">
-      <button class="filter-btn active" data-filter="all">All Projects (12)</button>
-      <button class="filter-btn" data-filter="Cloud">Cloud & Zero-Trust IaC</button>
-      <button class="filter-btn" data-filter="Security">Cybersecurity & SIEM</button>
+      <button class="filter-btn active" data-filter="all">All Projects (15)</button>
+      <button class="filter-btn" data-filter="Security">Cybersecurity, Forensics & SIEM</button>
+      <button class="filter-btn" data-filter="Cloud">Cloud, AD & Zero-Trust IaC</button>
       <button class="filter-btn" data-filter="Systems">Distributed Systems</button>
       <button class="filter-btn" data-filter="Compilers">Compilers & C++</button>
       <button class="filter-btn" data-filter="Graphics">WebGL & Web</button>
@@ -569,10 +569,80 @@
       terminal: `<svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
       cpu: `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>`,
       code: `<svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-      layers: `<svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
+      layers: `<svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+      search: `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`
     };
 
     const projects = [
+      {
+        icon: icons.search,
+        title: "Digital Forensics & Incident Investigation (Autopsy / M57 Case)",
+        category: "Security",
+        hasDiagram: true,
+        tags: ["Autopsy", "Digital Forensics", "Disk Image (E01)", "EXIF & Hashes", "Timeline Reconstruction"],
+        summary: "End-to-end forensic disk image analysis investigating suspected insider data exfiltration, Business Email Compromise (BEC) spoofing, and user activity artifacts.",
+        problem: "Validating forensic integrity and reconstructing an accurate timeline of user actions, communications, and file tampering from a raw Windows NTFS disk image.",
+        highlights: [
+          "Verified cryptographic integrity (MD5/SHA) of raw E01 disk images and recovered corrupted/hidden JPEG files using file header and hash analysis.",
+          "Extracted and correlated Outlook PST mailboxes, AIM instant messaging chat logs, EXIF camera metadata, and document author properties.",
+          "Identified spoofed email headers and compiled an evidence-backed chronological incident timeline distinguishing user intent from confirmed actions."
+        ],
+        files: ["Autopsy Sleuth Kit", "E01 Disk Image", "NTFS Partition & PST", "EXIF & Hash Verification"],
+        repoUrl: "",
+        diagramTitle: "Digital Forensics Evidence & Timeline Pipeline",
+        diagram: `graph TD
+          IMG[Raw E01 Disk Image] --> HASH[Cryptographic Hash & Partition Verification]
+          HASH --> FS[NTFS Filesystem & Deleted File Carving]
+          HASH --> COMM[Outlook PST & AIM Chat Log Extraction]
+          HASH --> META[EXIF & Document Metadata Analysis]
+          FS --> TIME[Chronological Incident Timeline & Attribution]
+          COMM --> TIME
+          META --> TIME`
+      },
+      {
+        icon: icons.activity,
+        title: "Real-Time Process Mining vs. SIEM Rules for Multi-Stage Attack Detection",
+        category: "Security",
+        hasDiagram: true,
+        tags: ["Splunk (SPL)", "Sigma Rules", "MITRE ATT&CK", "Sysmon / EDR", "Process Mining"],
+        summary: "Research pipeline benchmarking traditional SIEM correlation rules against real-time process mining for detecting multi-stage intrusions.",
+        problem: "Static SIEM rules often miss complex, multi-stage adversary campaigns or generate high false-positive rates across noisy endpoint telemetry.",
+        highlights: [
+          "Built a Splunk detection pipeline ingesting Sysmon, Windows Security, and EDR logs with Sigma-to-SPL rules mapped to MITRE ATT&CK.",
+          "Developed a Python process-mining framework (discovery.py, online.py, eventlog.py) to model behavioral execution traces.",
+          "Benchmarked detection efficacy across benign baselines and multi-stage attack scenarios (Discovery, Bagel, LSASS credential dumping)."
+        ],
+        files: ["mining/src/discovery.py", "mining/src/online.py", "scripts/inspect/summarize.py", "siem/splunk_alerts.txt"],
+        repoUrl: "https://github.com/imendoncauni2/02234-project",
+        diagramTitle: "SIEM & Real-Time Process Mining Benchmark Architecture",
+        diagram: `graph TD
+          TEL[Sysmon / EDR / WinLogs] --> PAR[Log Parsers & Normalizers]
+          PAR --> SPL[Splunk SIEM / Sigma-to-SPL + MITRE ATT&CK]
+          PAR --> PM[Real-Time Process Mining Engine]
+          SPL --> BENCH[Detection Latency & Accuracy Benchmark]
+          PM --> BENCH`
+      },
+      {
+        icon: icons.shield,
+        title: "Active Directory Security Enumeration & Hardening Labs",
+        category: "Cloud",
+        hasDiagram: true,
+        tags: ["Active Directory", "Windows Server", "Group Policy (GPO)", "Privilege Escalation", "Hardening"],
+        summary: "Hands-on Active Directory security assessments analyzing domain misconfigurations, Kerberos authentication flows, ACLs, and defensive hardening controls.",
+        problem: "Over-permissive AD group memberships, weak ACL delegations, and misconfigured Group Policies create lateral movement and domain takeover paths.",
+        highlights: [
+          "Enumerated domain trusts, user/service accounts, SPNs, and Group Policy Objects (GPOs) to map privilege escalation paths.",
+          "Evaluated credential hygiene, Kerberoasting exposure, and lateral movement vectors within enterprise Windows domain environments.",
+          "Defined least-privilege administrative tiering and GPO hardening recommendations to remediate identified access control gaps."
+        ],
+        files: ["Active Directory Domain Services", "GPO & ACL Auditing", "Kerberos / LDAP Enumeration"],
+        repoUrl: "",
+        diagramTitle: "Active Directory Attack-Path Analysis & Hardening Workflow",
+        diagram: `graph TD
+          AD[On-Premises Active Directory] --> ENUM[LDAP / Kerberos & GPO Enumeration]
+          ENUM --> PATH[ACL & Privilege Escalation Analysis]
+          PATH --> HARD[Least-Privilege RBAC & GPO Hardening]`
+      },
       {
         icon: icons.cloud,
         title: "Zero-Trust Cloud Architecture with Terraform (Azure)",
@@ -619,27 +689,25 @@
           PY --> REP[Least-Privilege Audit Report]`
       },
       {
-        icon: icons.activity,
-        title: "Real-Time Process Mining vs. SIEM Rules for Multi-Stage Attack Detection",
+        icon: icons.terminal,
+        title: "Network Traffic Analysis, Data Exfiltration & Security Labs (DTU)",
         category: "Security",
         hasDiagram: true,
-        tags: ["Splunk (SPL)", "Sigma Rules", "MITRE ATT&CK", "Sysmon / EDR", "Process Mining"],
-        summary: "Research pipeline benchmarking traditional SIEM correlation rules against real-time process mining for detecting multi-stage intrusions.",
-        problem: "Static SIEM rules often miss complex, multi-stage adversary campaigns or generate high false-positive rates across noisy endpoint telemetry.",
+        tags: ["Wireshark", "Network Security", "Data Exfiltration", "OSINT & Recon", "Kali Linux"],
+        summary: "Applied offensive and defensive security labs covering covert data exfiltration detection, packet capture analysis, OSINT reconnaissance, and OS/Wi-Fi hardening.",
+        problem: "Detecting covert outbound data transfers and understanding attacker reconnaissance, credential-cracking, and wireless exploitation techniques.",
         highlights: [
-          "Built a Splunk detection pipeline ingesting Sysmon, Windows Security, and EDR logs with Sigma-to-SPL rules mapped to MITRE ATT&CK.",
-          "Developed a Python process-mining framework (discovery.py, online.py, eventlog.py) to model behavioral execution traces.",
-          "Benchmarked detection efficacy across benign baselines and multi-stage attack scenarios (Discovery, Bagel, LSASS credential dumping)."
+          "Inspected network packet captures (PCAPs) in Wireshark to uncover covert data exfiltration channels, anomalous DNS/HTTP payloads, and C2 indicators.",
+          "Executed structured OSINT, active reconnaissance, wireless security auditing, and Linux/Windows OS privilege hardening labs.",
+          "Translated offensive reconnaissance and exploitation findings into concrete network monitoring and endpoint defensive controls."
         ],
-        files: ["mining/src/discovery.py", "mining/src/online.py", "scripts/inspect/summarize.py", "siem/splunk_alerts.txt"],
-        repoUrl: "https://github.com/imendoncauni2/02234-project",
-        diagramTitle: "SIEM & Real-Time Process Mining Benchmark Architecture",
+        files: ["Wireshark PCAP Analysis", "Nmap / Kali Linux", "Covert Channel Detection"],
+        repoUrl: "",
+        diagramTitle: "Network Telemetry & Exfiltration Detection Flow",
         diagram: `graph TD
-          TEL[Sysmon / EDR / WinLogs] --> PAR[Log Parsers & Normalizers]
-          PAR --> SPL[Splunk SIEM / Sigma-to-SPL + MITRE ATT&CK]
-          PAR --> PM[Real-Time Process Mining Engine]
-          SPL --> BENCH[Detection Latency & Accuracy Benchmark]
-          PM --> BENCH`
+          RECON[OSINT, Active Recon & Wireless Labs] --> ATK[Simulated Exfiltration & Lateral Activity]
+          ATK --> PCAP[Packet Capture / Wireshark & Logs]
+          PCAP --> DEF[Anomaly Detection & Hardening Controls]`
       },
       {
         icon: icons.lock,
